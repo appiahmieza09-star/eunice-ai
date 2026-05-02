@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – Eunice AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Eunice<span>AI</span></a>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-outline">Log In</a>
+        <a href="register.html" class="btn-solid">Get Started Free</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- LOGIN -->
+  <section class="auth-section">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>Welcome back 👋</h2>
+        <p>Log in to your Eunice AI account</p>
+      </div>
+      <div class="auth-form">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password"/>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        <div id="login-error" class="auth-error" style="display:none;"></div>
+        <button class="btn-solid large full-width" onclick="handleLogin()">Log In</button>
+        <p class="auth-switch">Don't have an account? <a href="register.html">Sign up free</a></p>
+      </div>
+      <div class="auth-divider"><span>or continue with</span></div>
+      <div class="social-btns">
+        <button class="social-btn">🇬 Google</button>
+        <button class="social-btn">📘 Facebook</button>
+      </div>
+    </div>
+
+    <div class="auth-visual">
+      <div class="auth-visual-inner">
+        <div class="auth-phone">
+          <div class="auth-chat">
+            <div class="auth-msg received">Hey are you there? 👀</div>
+            <div class="auth-msg sent">Hey! Busy rn, what's up? 😊</div>
+            <div class="auth-msg received">Ok no worries!</div>
+            <div class="auth-msg sent">I'll hit you up later 🙏</div>
+          </div>
+          <div class="auth-eunice-tag">🤖 Eunice replied for you</div>
+        </div>
+        <h3>Eunice had your back<br/>while you were away 😌</h3>
+        <p>Never leave someone on read again.</p>
+      </div>
+    </div>
+  </se

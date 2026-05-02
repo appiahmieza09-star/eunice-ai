@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register – Eunice AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Eunice<span>AI</span></a>
+      <div class="nav-actions">
+        <a href="login.html" class="btn-outline">Log In</a>
+        <a href="register.html" class="btn-solid">Get Started Free</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- REGISTER -->
+  <section class="auth-section">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>Meet your AI twin 🤖</h2>
+        <p>Create your free Eunice AI account</p>
+      </div>
+      <div class="auth-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="firstName" placeholder="Kwame"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lastName" placeholder="Mensah"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="regEmail" placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="regPhone" placeholder="+233 XX XXX XXXX"/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPassword" placeholder="At least 6 characters"/>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="regConfirm" placeholder="Repeat your password"/>
+        </div>
+        <div id="reg-error" class="auth-error" style="display:none;"></div>
+        <div id="reg-success" class="auth-success" style="display:none;"></div>
+        <button class="btn-solid large full-width" onclick="handleRegister()">Create Account</button>
+        <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+      <div class="auth-divider"><span>or continue with</span></div>
+      <div class="social-btns">
+        <button class="social-btn">🇬 Google</button>
+        <button class="social-btn">📘 Facebook</button>
+      </div>
+    </div>
+
+    <div class="auth-visual">
+      <div class="auth-visual-inner">
+        <div class="auth-phone">
+          <div class="auth-chat">
+            <div class="auth-msg received">Hey are you there? 👀</div>
+            <div class="auth-msg sent">Hey! Busy rn, what's up? 😊</div>
+            <div class="auth-msg received">Ok no worries!</div>
+            <div class="auth-msg sent">I'll hit you up later 🙏</div>
+          </div>
+          <div class="auth-eunice-tag">🤖 Eunice replied for you</div>
+        </div>
+        <h3>Your AI twin is<br/>waiting for you 💜</h3>
+        <p>Set up in 2 minutes. No credit card needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+  <script>
+    function handleRegister() {
+      const firstName = document.getElementById('firstName').value;
+      const lastName = document.getElementById('lastName').value;
+      const email = document.getElementById('regEmail').value;
+      const phone = document.getElementById('regPhone').value;
+      const password = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirm').value;
+      const error = document.getElementById('reg-error');
+      const success = document.getElementById('reg-success');
+
+      error.style.display = 'none';
+      success.style.display = 'none';
+
+      if (!firstName || !lastName || !email || !phone || !password || !confirm) {
+        error.style.display = 'block';
+        error.textContent = '⚠️ Please fill in all fields.';
+        return;
+      }
+      if (password.length < 6) {
+        error.style.display = 'block';
+        error.textContent = '⚠️ Password must be at least 6 characters.';
+        return;
+      }
+      if (password !== confirm) {
+        error.style.display = 'block';
+        error.textContent = '⚠️ Passwords do not match.';
+        return;
+      }
+
+      success.style.display = 'block';
+      success.textContent = '🎉 Account created! Setting up Eunice for you...';
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 2000);
+    }
+  </script>
+</body>
+</html>

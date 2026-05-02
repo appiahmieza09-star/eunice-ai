@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settings – Eunice AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <a href="index.html" class="logo" style="padding: 1.5rem;">Eunice<span>AI</span></a>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link">💬 Train Eunice</a>
+      <a href="contacts.html" class="sidebar-link">👥 My Contacts</a>
+      <a href="activity.html" class="sidebar-link">🔔 Activity</a>
+      <a href="settings.html" class="sidebar-link active">⚙️ Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="user-info">
+        <div class="user-avatar">K</div>
+        <div>
+          <strong>Kwame</strong>
+          <span>Free Plan</span>
+        </div>
+      </div>
+      <a href="index.html" class="logout-btn">Log Out</a>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="dashboard-main">
+
+    <div class="topbar">
+      <div>
+        <h1>Settings ⚙️</h1>
+        <p>Manage your Eunice AI preferences</p>
+      </div>
+    </div>
+
+    <!-- PROFILE SETTINGS -->
+    <div class="settings-card">
+      <h3>👤 Profile</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" value="Kwame"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" value="Mensah"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" value="kwame@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" value="+233 55 812 7275"/>
+      </div>
+      <button class="btn-solid" onclick="saveSettings(this)">Save Changes</button>
+    </div>
+
+    <!-- EUNICE SETTINGS -->
+    <div class="settings-card">
+      <h3>🤖 Eunice Behaviour</h3>
+      <div class="settings-toggle-list">
+        <div class="settings-toggle-item">
+          <div>
+            <strong>Eunice is Active</strong>
+            <p>Turn Eunice on or off completely</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked onchange="toggleSetting(this, 'Eunice')"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="settings-toggle-item">
+          <div>
+            <strong>Smart Alerts</strong>
+            <p>Notify me when conversations get serious</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked onchange="toggleSetting(this, 'Smart Alerts')"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="settings-toggle-item">
+          <div>
+            <strong>Read Receipts</strong>
+            <p>Let Eunice open messages on your behalf</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" onchange="toggleSetting(this, 'Read Receipts')"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="settings-toggle-item">
+          <div>
+            <strong>Daily Summary</strong>
+            <p>Get a daily report of what Eunice did</p>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked onchange="toggleSetting(this, 'Daily Summary')"/>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAN -->
+    <div class="settings-card plan-card">
+      <h3>💜 Your Plan</h3>
+      <div class="plan-info">
+        <div>
+          <strong>Free Plan</strong>
+          <p>Up to 3 contacts · 50 replies/day</p>
+        </div>
+        <a href="#" class="btn-solid">Upgrade to Pro</a>
+      </div>
+    </div>
+
+    <!-- DANGER ZONE -->
+    <div class="settings-card danger-card">
+      <h3>⚠️ Danger Zone</h3>
+      <div class="danger-actions">
+        <div>
+          <strong>Reset Eunice's Training</strong>
+          <p>Eunice will forget everything she learned about you</p>
+        </div>
+        <button class="btn-danger" onclick="confirmReset()">Reset Training</button>
+      </div>
+      <div class="danger-actions">
+        <div>
+          <strong>Delete Account</strong>
+          <p>Permanently delete your account and all data</p>
+        </div>
+        <button class="btn-danger" onclick="confirmDelete()">Delete Account</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function saveSettings(btn) {
+      btn.textContent = '✅ Saved!';
+      setTimeout(() => { btn.textContent = 'Save Changes'; }, 2000);
+    }
+
+    function toggleSetting(checkbox, name) {
+      const status = checkbox.checked ? 'enabled' : 'disabled';
+      console.log(`${name} ${status}`);
+    }
+
+    function confirmReset() {
+      if (confirm('Are you sure? Eunice will forget everything she learned about you.')) {
+        alert('✅ Training reset! Chat with Eunice again to retrain her.');
+      }
+    }
+
+    function confirmDelete() {
+      if (confirm('Are you sure? This will permanently delete your account.')) {
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

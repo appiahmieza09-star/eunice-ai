@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Activity – Eunice AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <a href="index.html" class="logo" style="padding: 1.5rem;">Eunice<span>AI</span></a>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link">💬 Train Eunice</a>
+      <a href="contacts.html" class="sidebar-link">👥 My Contacts</a>
+      <a href="activity.html" class="sidebar-link active">🔔 Activity</a>
+      <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="user-info">
+        <div class="user-avatar">K</div>
+        <div>
+          <strong>Kwame</strong>
+          <span>Free Plan</span>
+        </div>
+      </div>
+      <a href="index.html" class="logout-btn">Log Out</a>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="dashboard-main">
+
+    <div class="topbar">
+      <div>
+        <h1>Activity 🔔</h1>
+        <p>See everything Eunice has done for you</p>
+      </div>
+      <div class="eunice-status">
+        <span class="status-dot"></span>
+        Eunice is active
+      </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">💬</div>
+        <div class="stat-info">
+          <strong>24</strong>
+          <span>Replies sent today</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-info">
+          <strong>3</strong>
+          <span>Active contacts</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🔔</div>
+        <div class="stat-info">
+          <strong>2</strong>
+          <span>Alerts sent to you</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-info">
+          <strong>3.2hrs</strong>
+          <span>Time saved today</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY FEED -->
+    <div class="activity-card">
+      <div class="activity-header">
+        <h3>Recent Activity</h3>
+        <span class="activity-count">Today</span>
+      </div>
+      <div class="activity-feed">
+
+        <div class="activity-item alert">
+          <div class="activity-icon">🔔</div>
+          <div class="activity-content">
+            <strong>Eunice needs your help!</strong>
+            <p>Ama is asking about your plans for the weekend. What should Eunice say?</p>
+            <div class="activity-actions">
+              <button class="btn-solid small" onclick="handleAlert(this)">Reply Now</button>
+              <button class="btn-outline small" onclick="dismissAlert(this)">Let Eunice decide</button>
+            </div>
+          </div>
+          <span class="activity-time">2 mins ago</span>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon">💬</div>
+          <div class="activity-content">
+            <strong>Replied to Kofi</strong>
+            <p>"Hey! I'm a bit tied up right now, I'll get back to you soon 🙏"</p>
+          </div>
+          <span class="activity-time">15 mins ago</span>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon">💬</div>
+          <div class="activity-content">
+            <strong>Replied to old Girl</strong>
+            <p>"Ok noted 👍"</p>
+          </div>
+          <span class="activity-time">32 mins ago</span>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon">💬</div>
+          <div class="activity-content">
+            <strong>Replied to Ama</strong>
+            <p>"Lol 😂 give me a sec"</p>
+          </div>
+          <span class="activity-time">1 hr ago</span>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon">🔔</div>
+          <div class="activity-content">
+            <strong>Alert sent to you</strong>
+            <p>Kofi seemed upset — Eunice paused and notified you.</p>
+          </div>
+          <span class="activity-time">2 hrs ago</span>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon">💬</div>
+          <div class="activity-content">
+            <strong>Replied to Kofi</strong>
+            <p>"Haha yeah I know right 😄"</p>
+          </div>
+          <span class="activity-time">3 hrs ago</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function handleAlert(btn) {
+      const item = btn.closest('.activity-item');
+      item.classList.remove('alert');
+      item.querySelector('.activity-actions').remove();
+      item.querySelector('strong').textContent = '✅ You took over the conversation';
+      item.querySelector('p').textContent = 'You replied to Ama directly.';
+    }
+
+    function dismissAlert(btn) {
+      const item = btn.closest('.activity-item');
+      item.classList.remove('alert');
+      item.querySelector('.activity-actions').remove();
+      item.querySelector('strong').textContent = '🤖 Eunice handled it';
+      item.querySelector('p').textContent = 'Eunice decided how to reply to Ama.';
+    }
+  </script>
+</body>
+</html>

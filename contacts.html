@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Contacts – Eunice AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <a href="index.html" class="logo" style="padding: 1.5rem;">Eunice<span>AI</span></a>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link">💬 Train Eunice</a>
+      <a href="contacts.html" class="sidebar-link active">👥 My Contacts</a>
+      <a href="activity.html" class="sidebar-link">🔔 Activity</a>
+      <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="user-info">
+        <div class="user-avatar">K</div>
+        <div>
+          <strong>Kwame</strong>
+          <span>Free Plan</span>
+        </div>
+      </div>
+      <a href="index.html" class="logout-btn">Log Out</a>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="dashboard-main">
+
+    <div class="topbar">
+      <div>
+        <h1>My Contacts 👥</h1>
+        <p>Choose who Eunice can reply to on your behalf</p>
+      </div>
+      <button class="btn-solid" onclick="showAddContact()">+ Add Contact</button>
+    </div>
+
+    <!-- ADD CONTACT FORM -->
+    <div class="add-contact-card" id="addContactCard" style="display:none;">
+      <h3>Add a Contact</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Contact Name</label>
+          <input type="text" id="contactName" placeholder="e.g. Ama"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="contactPhone" placeholder="+233 XX XXX XXXX"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Relationship</label>
+        <select id="contactRelation">
+          <option value="">Select relationship</option>
+          <option>Friend</option>
+          <option>Family</option>
+          <option>Classmate</option>
+          <option>Colleague</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Eunice's Tone for this contact</label>
+        <select id="contactTone">
+          <option value="">Select tone</option>
+          <option>Casual & Friendly 😊</option>
+          <option>Funny & Playful 😂</option>
+          <option>Short & Direct 💬</option>
+          <option>Warm & Sweet 🥹</option>
+          <option>Professional 💼</option>
+        </select>
+      </div>
+      <div id="contact-error" class="auth-error" style="display:none;"></div>
+      <div class="form-actions">
+        <button class="btn-outline" onclick="hideAddContact()">Cancel</button>
+        <button class="btn-solid" onclick="addContact()">Save Contact</button>
+      </div>
+    </div>
+
+    <!-- CONTACTS LIST -->
+    <div class="contacts-grid" id="contactsGrid">
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">👥</div>
+        <h3>No contacts yet</h3>
+        <p>Add contacts and let Eunice reply to them on your behalf</p>
+        <button class="btn-solid" onclick="showAddContact()">Add Your First Contact</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    let contacts = [];
+
+    function showAddContact() {
+      document.getElementById('addContactCard').style.display = 'block';
+      document.getElementById('addContactCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function hideAddContact() {
+      document.getElementById('addContactCard').style.display = 'none';
+      document.getElementById('contactName').value = '';
+      document.getElementById('contactPhone').value = '';
+      document.getElementById('contactRelation').value = '';
+      document.getElementById('contactTone').value = '';
+    }
+
+    function addContact() {
+      const name = document.getElementById('contactName').value;
+      const phone = document.getElementById('contactPhone').value;
+      const relation = document.getElementById('contactRelation').value;
+      const tone = document.getElementById('contactTone').value;
+      const error = document.getElementById('contact-error');
+
+      error.style.display = 'none';
+
+      if (!name || !phone || !relation || !tone) {
+        error.style.display = 'block';
+        error.textContent = '⚠️ Please fill in all fields.';
+        return;
+      }
+
+      contacts.push({ name, phone, relation, tone, active: true });
+      hideAddContact();
+      renderContacts();
+    }
+
+    function toggleContact(index) {
+      contacts[index].active = !contacts[index].active;
+      renderContacts();
+    }
+
+    function deleteContact(index) {
+      contacts.splice(index, 1);
+      renderContacts();
+    }
+
+    function renderContacts() {
+      const grid = document.getElementById('contactsGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (contacts.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">👥</div>
+            <h3>No contacts yet</h3>
+            <p>Add contacts and let Eunice reply to them on your behalf</p>
+            <button class="btn-solid" onclick="showAddContact()">Add Your First Contact</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = contacts.map((c, i) => `
+        <div class="contact-card ${c.active ? 'active' : 'inactive'}">
+          <div class="contact-top">
+            <div class="contact-avatar">${c.name[0].toUpperCase()}</div>
+            <div class="contact-info">
+              <strong>${c.name}</strong>
+              <span>${c.relation} · ${c.phone}</span>
+            </div>
+            <div class="contact-actions">
+              <button class="toggle-btn ${c.active ? 'on' : 'off'}" onclick="toggleContact(${i})">
+                ${c.active ? '🟢 ON' : '⚫ OFF'}
+              </button>
+              <button class="delete-btn" onclick="deleteContact(${i})">🗑️</button>
+            </div>
+          </div>
+          <div class="contact-tone">
+            <span>🎭 Tone:</span> ${c.tone}
+          </div>
+          <div class="contact-status">
+            ${c.active
+              ? '✅ Eunice is replying to ' + c.name
+              : '⏸️ Eunice is paused for ' + c.name}
+          </div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

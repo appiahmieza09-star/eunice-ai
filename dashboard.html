@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – Eunice AI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-body">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <a href="index.html" class="logo" style="padding: 1.5rem;">Eunice<span>AI</span></a>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link active">💬 Train Eunice</a>
+      <a href="contacts.html" class="sidebar-link">👥 My Contacts</a>
+      <a href="activity.html" class="sidebar-link">🔔 Activity</a>
+      <a href="settings.html" class="sidebar-link">⚙️ Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="user-info">
+        <div class="user-avatar">K</div>
+        <div>
+          <strong>Kwame</strong>
+          <span>Free Plan</span>
+        </div>
+      </div>
+      <a href="index.html" class="logout-btn">Log Out</a>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="dashboard-main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div>
+        <h1>Train Eunice 🧠</h1>
+        <p>Chat with Eunice so she can learn how you talk</p>
+      </div>
+      <div class="eunice-status">
+        <span class="status-dot"></span>
+        Eunice is learning...
+      </div>
+    </div>
+
+    <!-- CHAT AREA -->
+    <div class="chat-container">
+      <div class="chat-area" id="chatArea">
+
+        <!-- Welcome message -->
+        <div class="chat-bubble eunice">
+          <div class="bubble-avatar">E</div>
+          <div class="bubble-content">
+            <p>Hey! I'm Eunice 👋 I'm your AI texting twin.</p>
+            <p>The more we chat, the better I understand how you talk. So let's have a real conversation! Tell me — how do you usually reply when someone texts you "hey"? 😄</p>
+            <span class="bubble-time">Just now</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- INPUT -->
+      <div class="chat-input-area">
+        <div class="chat-input-row">
+          <input 
+            type="text" 
+            id="userInput" 
+            placeholder="Type how you'd normally reply..." 
+            onkeypress="handleKeyPress(event)"
+          />
+          <button class="send-btn" onclick="sendMessage()">
+            ➤
+          </button>
+        </div>
+        <p class="input-hint">💡 Be yourself! The more natural you are, the better Eunice learns your style.</p>
+      </div>
+    </div>
+
+    <!-- PROGRESS CARD -->
+    <div class="progress-card">
+      <div class="progress-info">
+        <span>🧠 Training Progress</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+      <p class="progress-hint">Send at least 10 messages to activate Eunice</p>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
